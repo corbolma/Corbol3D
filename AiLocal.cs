@@ -22,6 +22,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
+using Corbol;
 
 namespace Corbol3D
 {
@@ -495,7 +496,7 @@ namespace Corbol3D
         public AiDownloadException(string msg) : base(msg) { }
     }
 
-    class LocalAi : IAiProvider
+    class LocalAi : IAiEngine
     {
         public static readonly LocalAi Instance = new LocalAi();
 
@@ -517,6 +518,9 @@ namespace Corbol3D
         readonly LinkedList<string> log = new LinkedList<string>();   // ultime righe di llama-server, per gli errori
 
         public string Name { get { return L.T("Assistente locale", "Local assistant"); } }
+        public bool SendsTextOutside { get { return false; } }
+        public AiCaps Caps { get { return AiCaps.Streaming | AiCaps.Tools | AiCaps.Vision; } }
+        public float[][] Embed(string[] texts, CancellationToken cancel) { return null; }   // il modello di chat non fa embeddings
 
         // Avvisi per l'interfaccia ("Avvio dell'assistente locale…", null = niente da dire); arrivano da altri thread
         public event Action<string> StatusChanged;
@@ -557,28 +561,30 @@ namespace Corbol3D
 
         // ---- Richiesta ----
 
-        public AiResult Run(AiRequest req, CancellationToken cancel)
+        public AiResult Run(AiRequest req, Action<string> onText, CancellationToken cancel)
         {
             string why = NotReadyReason();
             if (why != null) return new AiResult { Error = why };
+            if (req.MaxTokens <= 0) req.MaxTokens = MaxTokens;
 
             AiResult res;
             for (int attempt = 0; ; attempt++)
             {
-                OpenAiProvider p;
+                OpenAiEngine p;
                 try { p = EnsureRunning(cancel, ResolveVariant(AiSettings.LocalVariant, gpuFailed)); }
                 catch (OperationCanceledException) { return new AiResult { Cancelled = true }; }
                 catch (Exception ex) { return new AiResult { Error = ex.Message }; }
 
                 busy = true;
                 lastUse = DateTime.Now;
-                try { res = p.Run(req, cancel); }
+                try { res = p.Run(req, onText, cancel); }
                 finally { busy = false; lastUse = DateTime.Now; }
                 // Chiuso all'improvviso (a volte per il driver della scheda video): si riavvia e si rifà la richiesta
                 // una volta, sul processore se stava usando la GPU in modalità automatica
                 if (attempt == 0 && !res.Cancelled && res.Error != null && !Running)
                 {
                     if (variant == "vulkan" && AiSettings.LocalVariant == "auto") gpuFailed = true;
+                    if (req.OnRestart != null) req.OnRestart();
                     continue;
                 }
                 break;
@@ -595,7 +601,7 @@ namespace Corbol3D
             return res;
         }
 
-        OpenAiProvider Client()
+        OpenAiEngine Client()
         {
             var m = ConfiguredModel();
             var extra = new Dictionary<string, object>
@@ -607,21 +613,21 @@ namespace Corbol3D
             };
             // Qwen3.5 "pensa" prima di rispondere: qui rallenterebbe di minuti
             if (m.Qwen) extra["chat_template_kwargs"] = new Dictionary<string, object> { { "enable_thinking", false } };
-            return new OpenAiProvider
+            return new OpenAiEngine
             {
                 BaseUrl = "http://127.0.0.1:" + port + "/v1",
                 ApiKey = key,
                 Model = "local",
                 DisplayName = Name + " (" + m.Name + ")",
-                TimeoutMs = 30 * 60 * 1000,   // senza streaming la risposta arriva tutta alla fine: su CPU può volerci molto
-                MaxTokens = MaxTokens,
+                Local = true,
+                TimeoutMs = 30 * 60 * 1000,   // su CPU la prima parola può tardare molto
                 Extra = extra
             };
         }
 
         // ---- Avvio e arresto ----
 
-        OpenAiProvider EnsureRunning(CancellationToken cancel, string forceVariant)
+        OpenAiEngine EnsureRunning(CancellationToken cancel, string forceVariant)
         {
             lock (gate)
             {

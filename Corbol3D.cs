@@ -15,6 +15,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using Corbol;
 
 namespace Corbol3D
 {
@@ -1559,7 +1560,7 @@ namespace Corbol3D
             ThreadPool.QueueUserWorkItem(delegate
             {
                 AiResult res;
-                try { res = provider.Run(req, token); }
+                try { res = provider.Run(req, null, token); }
                 catch (Exception ex) { res = new AiResult { Error = ex.Message }; }
                 try { BeginInvoke((Action)(() => OnAnswer(p, res))); } catch { }
             });

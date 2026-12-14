@@ -9,7 +9,7 @@ $langDir = Join-Path $root 'lang'
 
 $lit = '"(?:[^"\\]|\\.)*"'
 $arg = "$lit(?:\s*\+\s*$lit)*"
-$call = [regex]"(?:\bL\.[TF]\(|\bMi\(|\bToggle\(\s*\w+\s*,)\s*$arg\s*,\s*(?<en>$arg)"
+$call = [regex]"(?:\bL\.[TF]\(|\bAiCore\.[TF]\(|(?<![\w.])T\(|\bMi\(|\bToggle\(\s*\w+\s*,)\s*$arg\s*,\s*(?<en>$arg)"
 
 function Join-Literals([string]$s) {
     $parts = [regex]::Matches($s, '"((?:[^"\\]|\\.)*)"') | ForEach-Object { $_.Groups[1].Value }
@@ -18,7 +18,7 @@ function Join-Literals([string]$s) {
 }
 
 $keys = New-Object System.Collections.Generic.List[string]
-foreach ($f in 'Corbol3D.cs', 'Viewer3D.cs', 'Model.cs', 'Print.cs', 'Slicer.cs', 'NetPrint.cs', 'Bambu.cs', 'Printers.cs', 'PrinterForm.cs', 'Bom.cs', 'Assistant.cs', 'Ai.cs', 'AiLocal.cs', 'Updater.cs', 'Setup.cs') {
+foreach ($f in 'Corbol3D.cs', 'Viewer3D.cs', 'Model.cs', 'Print.cs', 'Slicer.cs', 'NetPrint.cs', 'Bambu.cs', 'Printers.cs', 'PrinterForm.cs', 'Bom.cs', 'Assistant.cs', 'Ai.cs', 'AiLocal.cs', 'Updater.cs', 'Setup.cs', 'CorbolAi.cs') {
     $src = Get-Content -Raw -Encoding UTF8 (Join-Path $root $f)
     foreach ($m in $call.Matches($src)) {
         $k = Join-Literals $m.Groups['en'].Value
