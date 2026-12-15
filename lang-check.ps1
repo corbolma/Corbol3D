@@ -18,7 +18,7 @@ function Join-Literals([string]$s) {
 }
 
 $keys = New-Object System.Collections.Generic.List[string]
-foreach ($f in 'Corbol3D.cs', 'Viewer3D.cs', 'Model.cs', 'Print.cs', 'Slicer.cs', 'NetPrint.cs', 'Bambu.cs', 'Printers.cs', 'PrinterForm.cs', 'Bom.cs', 'Assistant.cs', 'Ai.cs', 'AiLocal.cs', 'Updater.cs', 'Setup.cs', 'CorbolAi.cs') {
+foreach ($f in 'Corbol3D.cs', 'Viewer3D.cs', 'Model.cs', 'Print.cs', 'Slicer.cs', 'NetPrint.cs', 'Bambu.cs', 'Printers.cs', 'PrinterForm.cs', 'Bom.cs', 'Assistant.cs', 'Ai.cs', 'AiLocal.cs', 'Updater.cs', 'Setup.cs', 'CorbolAi.cs', 'CorbolAiForm.cs', 'AiHost.cs') {
     $src = Get-Content -Raw -Encoding UTF8 (Join-Path $root $f)
     foreach ($m in $call.Matches($src)) {
         $k = Join-Literals $m.Groups['en'].Value

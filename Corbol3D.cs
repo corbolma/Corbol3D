@@ -418,7 +418,7 @@ namespace Corbol3D
             });
 
             var more = moreButton = new ToolStripDropDownButton("⋯") { Alignment = ToolStripItemAlignment.Right, ShowDropDownArrow = false, ToolTipText = L.T("Altro", "More") };
-            more.DropDownItems.Add(L.T("Assistente IA…", "AI assistant…"), null, delegate { using (var f = new AiSettingsForm()) f.ShowDialog(this); UpdateService(); });
+            more.DropDownItems.Add(L.T("Assistente IA…", "AI assistant…"), null, delegate { AiSettingsForm.ShowFor(this); UpdateService(); });
             more.DropDownItems.Add(L.T("Distinta in CorbolCalc (misure, peso, costo)", "Bill of materials in CorbolCalc (sizes, weight, cost)"), null, delegate { SendBom(); });
             more.DropDownItems.Add(Corbol.Link.OpenInMenu(L.T("App Corbol", "Corbol apps"), null));
             var printers = new ToolStripMenuItem(L.T("Stampante", "Printer"));

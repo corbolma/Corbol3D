@@ -19,7 +19,7 @@ if exist corbol3d.ico set ICON=/win32icon:corbol3d.ico
   /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll ^
   /r:System.Web.Extensions.dll /r:System.Security.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll ^
   /r:"%WPF%\PresentationCore.dll" /r:"%WPF%\PresentationFramework.dll" /r:"%WPF%\WindowsBase.dll" /r:"%WPF%\WindowsFormsIntegration.dll" /r:System.Xaml.dll ^
-  Corbol3D.cs Viewer3D.cs Model.cs Parts.cs Gif.cs Csg.cs Hull.cs Tabs.cs Print.cs Slicer.cs NetPrint.cs Bambu.cs Printers.cs PrinterForm.cs Export.cs Bom.cs Assistant.cs Ai.cs AiLocal.cs Lang.cs Updater.cs Version.cs CorbolLink.cs CorbolAi.cs %LANGRES%
+  Corbol3D.cs Viewer3D.cs Model.cs Parts.cs Gif.cs Csg.cs Hull.cs Tabs.cs Print.cs Slicer.cs NetPrint.cs Bambu.cs Printers.cs PrinterForm.cs Export.cs Bom.cs Assistant.cs Ai.cs AiLocal.cs Lang.cs Updater.cs Version.cs CorbolLink.cs CorbolAi.cs CorbolAiForm.cs AiHost.cs %LANGRES%
 if errorlevel 1 (
   echo Compilazione fallita.
   exit /b 1
