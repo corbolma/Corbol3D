@@ -89,3 +89,8 @@ In **⋯ → Assistente IA...** scegli *Assistente locale sul PC*, il modello e 
 
 ## Cosa viene inviato
 Con l'assistente locale non esce niente dal PC. Agli altri servizi, a ogni richiesta: il testo che scrivi, gli ultimi 20 messaggi della conversazione, il modello attuale (JSON) con misure e impostazioni di stampa, quali pezzi sono nascosti, le misure della griglia (se è accesa), le 4 viste (se attive) e le immagini che alleghi. Nient'altro: niente file del PC, niente G-code. Con la ricerca su internet attiva (solo Claude Code), parole della richiesta possono arrivare anche al motore di ricerca e ai siti che l'assistente apre.
+
+## Memoria (tutte le app Corbol)
+*Dalla 0.6.1.* Nelle impostazioni dell'assistente la casella **Ricorda le risposte e riusale senza richiederle all'IA** accende o spegne la memoria. È una sola per tutte le app e tutti i servizi, ed è accesa all'inizio.
+
+Per ora la usa soltanto la scheda Lisp di **CorbolPrompt**, con `(know "domanda")`: Corbol3D non salva e non riusa risposte. Le risposte restano su questo PC, in file leggibili (`%LOCALAPPDATA%\Corbol\brain`); password e chiavi riconosciute non si salvano. Spegnerla non cancella niente. Vedi [la memoria](https://github.com/corbolma/CorbolPrompt/wiki/Lisp#la-memoria) nella wiki di CorbolPrompt.

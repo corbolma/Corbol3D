@@ -117,7 +117,7 @@ Serve solo Windows: `build.bat` usa il compilatore C# del .NET Framework 4.x (`c
 
 ## Privacy
 
-**Assistente IA e dati personali.** Verso i servizi in rete (Claude, Claude Code, OpenAI, Mistral...) nome del PC e dell'utente, email, telefoni, IBAN, codici fiscali e chiavi partono come segnaposti e tornano veri solo sul PC. Con **Stesse impostazioni in tutte le app Corbol** servizio, chiavi, modelli e dati personali sono in comune con le altre app (`%APPDATA%\Corbol\ai.txt`, chiavi cifrate); si possono scegliere anche da CorbolSuite, pulsante **Assistente IA**.
+**Assistente IA e dati personali.** Verso i servizi in rete (Claude, Claude Code, OpenAI, Mistral...) nome del PC e dell'utente, email, telefoni, IBAN, codici fiscali e chiavi partono come segnaposti e tornano veri solo sul PC. Con **Stesse impostazioni in tutte le app Corbol** servizio, chiavi, modelli e dati personali sono in comune con le altre app (`%APPDATA%\Corbol\ai.txt`, chiavi cifrate); si possono scegliere anche da CorbolSuite, pulsante **Assistente IA**. L'interruttore **Memoria** è comune a tutte le app: per ora la memoria la usa CorbolPrompt.
 Corbol3D lavora sul PC e non raccoglie dati. Le connessioni sono solo: le richieste all'**assistente** scelto, che riceve il testo che scrivi, il modello attuale con le impostazioni di stampa, le viste del modello (si può disattivare) e le immagini che alleghi; il controllo degli aggiornamenti (`api.github.com`, una volta al giorno, disattivabile), con il download dell'installer solo dopo la tua conferma; e, se lo accetti, il download di PrusaSlicer da GitHub per creare il G-code (lo slicing poi avviene sul PC).
 
 ---

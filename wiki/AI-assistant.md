@@ -89,3 +89,8 @@ In **⋯ → AI assistant...** choose *Local assistant on this PC*, the model, a
 
 ## What is sent
 With the local assistant nothing leaves the PC. To the other services, with each request: the text you write, the last 20 messages of the conversation, the current model (JSON) with sizes and print settings, which parts are hidden, the grid sizes (if the grid is on), the 4 views (if enabled) and the images you attach. Nothing else: no files from your PC, no G-code. With internet search on (Claude Code only), words from the request may also reach the search engine and the sites the assistant opens.
+
+## Memory (all Corbol apps)
+*Since 0.6.1.* In the assistant settings the box **Remember the answers and reuse them without asking the AI again** turns the memory on or off. There is one switch for all the apps and services, and it is on at first.
+
+For now only **CorbolPrompt**'s Lisp tab uses it, with `(know "question")`: Corbol3D neither saves nor reuses answers. The answers stay on this PC, in readable files (`%LOCALAPPDATA%\Corbol\brain`); recognized passwords and keys are not saved. Turning it off deletes nothing. See [the memory](https://github.com/corbolma/CorbolPrompt/wiki/Lisp-guide#the-memory) in CorbolPrompt's wiki.
