@@ -105,6 +105,9 @@ namespace Corbol3D
                                 Perimeter = 250, External = 200, Infill = 270, Travel = 500, FirstLayer = 50, Accel = 8000, MaxFeed = 600 },
             new PrinterPreset { Id = "cr10", Name = "Creality CR-10 / V2", W = 300, D = 300, H = 400, Flavor = "marlin2", DirectDrive = false, SpeedClass = "slow",
                                 Perimeter = 45, External = 25, Infill = 60, Travel = 150, FirstLayer = 20, Accel = 500, MaxFeed = 300 },
+            // Alfawise U30 / U30 Pro: Marlin 1.x originale, bowden, piano a livellamento manuale; niente rete (scheda microSD o USB)
+            new PrinterPreset { Id = "alfawise-u30", Name = "Alfawise U30 / U30 Pro", W = 220, D = 220, H = 250, Flavor = "marlin2", DirectDrive = false, SpeedClass = "slow",
+                                Perimeter = 40, External = 25, Infill = 50, Travel = 120, FirstLayer = 20, Accel = 500, MaxFeed = 200 },
             // Bambu Lab: niente G-code da Corbol3D (codice di inizio e protocollo sono loro): il 3MF si apre in Bambu Studio (Bambu.cs)
             new PrinterPreset { Id = "bambu-a1mini", Name = "Bambu Lab A1 mini (Bambu Studio)", W = 180, D = 180, H = 180, Flavor = "bambu", DirectDrive = true, SpeedClass = "fast",
                                 Perimeter = 200, External = 150, Infill = 250, Travel = 500, FirstLayer = 50, Accel = 10000, MaxFeed = 500 },

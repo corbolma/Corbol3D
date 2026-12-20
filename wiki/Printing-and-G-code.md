@@ -44,6 +44,7 @@ Menu **⋯ → Printer → Set up printers…**
   | Creality K1 / K1C | 220 × 220 × 250 | Klipper |
   | Creality K1 Max | 300 × 300 × 300 | Klipper |
   | Creality CR-10 / V2 | 300 × 300 × 400 | Marlin, Bowden |
+  | Alfawise U30 / U30 Pro | 220 × 220 × 250 | Marlin, Bowden |
   | Bambu Lab A1 mini | 180 × 180 × 180 | sliced in Bambu Studio |
   | Bambu Lab A1, P1S / P1P, X1 Carbon / X1E / P2S | 256 × 256 × 256 | sliced in Bambu Studio |
   | Bambu Lab H2D | 325 × 320 × 325 | sliced in Bambu Studio |
